@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>신도림역 4인 모임 가이드</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #18202c;
+    --muted: #5f6b7d;
+    --border: #e4e8f0;
+    --primary: #3b5bdb;
+    --primary-soft: #eef2ff;
+    --play-bg: #ede9fe;
+    --play-fg: #5b21b6;
+    --chicken-bg: #ffedd5;
+    --chicken-fg: #c2410c;
+    --bar-bg: #dcfce7;
+    --bar-fg: #15803d;
+    --naver: #03c75a;
+    --kakao: #fee500;
+    --kakao-fg: #191919;
+    --google: #4285f4;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 110px;
+  }
+  .header {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .badge-top {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    color: #e2e8f0;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+  .header p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #cbd5e1;
+  }
+  .transit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .transit-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .transit-card .loc { font-size: 12px; color: #cbd5e1; }
+  .transit-card .time { font-size: 17px; font-weight: 800; color: #fff; margin-top: 2px; }
+  .transit-card .line { font-size: 11px; color: #94a3b8; }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 16px;
+  }
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mode-btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: #1e293b;
+    color: #fff;
+    border-color: #1e293b;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-title h2 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .section-title span {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card.picked {
+    border-color: var(--primary);
+    box-shadow: 0 6px 20px rgba(59, 91, 219, 0.16);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .b-play { background: var(--play-bg); color: var(--play-fg); }
+  .b-chicken { background: var(--chicken-bg); color: var(--chicken-fg); }
+  .b-bar { background: var(--bar-bg); color: var(--bar-fg); }
+  .b-course { background: #f1f5f9; color: #334155; }
+  .rating {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #d97706;
+    white-space: nowrap;
+  }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .memo {
+    font-size: 13.5px;
+    color: #334155;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+  .meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .meta div {
+    margin-bottom: 4px;
+    display: flex;
+    gap: 6px;
+  }
+  .meta a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .map-btn {
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 4px;
+    border-radius: 8px;
+    display: block;
+    transition: opacity 0.15s ease;
+  }
+  .map-btn:hover { opacity: 0.88; }
+  .btn-naver { background: var(--naver); color: #fff; }
+  .btn-kakao { background: var(--kakao); color: var(--kakao-fg); }
+  .btn-google { background: var(--google); color: #fff; }
+
+  .pick-btn {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .card.picked .pick-btn {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .tray {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.2);
+    z-index: 30;
+  }
+  .tray-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tray-picks {
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+  .tray-picks strong { color: #93c5fd; }
+  .copy-btn {
+    background: #3b5bdb;
+    color: #fff;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .copy-btn:active { transform: scale(0.98); }
+
+  @media (max-width: 600px) {
+    .transit-grid { grid-template-columns: repeat(2, 1fr); }
+    .header h1 { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="badge-top">📍 4인 중간 지점 확정 · 평균 이동 11분</div>
+    <h1>신도림역 모임 장소 한눈에 보기</h1>
+    <p>카테고리별·코스별로 비교하고, 네이버·카카오·구글 지도 버튼을 눌러 바로 위치를 확인하세요.</p>
+    <div class="transit-grid">
+      <div class="transit-card">
+        <div class="loc">구로디지털단지</div>
+        <div class="time">5분</div>
+        <div class="line">2호선 직통</div>
+      </div>
+      <div class="transit-card">
+        <div class="loc">가산디지털단지</div>
+        <div class="time">7분</div>
+        <div class="line">1호선 직통</div>
+      </div>
+      <div class="transit-card">
+        <div class="loc">서울 목동</div>
+        <div class="time">13분</div>
+        <div class="line">5호선 → 2호선</div>
+      </div>
+      <div class="transit-card">
+        <div class="loc">서울 상도동</div>
+        <div class="time">19분</div>
+        <div class="line">7호선 → 2호선</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="controls">
+    <div class="mode-tabs">
+      <button class="mode-btn active" onclick="setMode('category')" id="btn-category">📂 카테고리별 보기</button>
+      <button class="mode-btn" onclick="setMode('course')" id="btn-course">🗺️ 동선 코스별 보기</button>
+    </div>
+    <div class="filter-row" id="filter-row"></div>
+  </div>
+
+  <div id="content"></div>
+</div>
+
+<div class="tray">
+  <div class="tray-inner">
+    <div class="tray-picks" id="tray-text">
+      원하는 장소의 <strong>[+ 일정에 담기]</strong>를 눌러 오늘의 코스를 골라보세요.
+    </div>
+    <button class="copy-btn" onclick="copyItinerary()" id="copy-btn">📋 선택한 코스 복사</button>
+  </div>
+</div>
+
+<script>
+const PLACES = [{"id": 1, "category": "놀거리", "sub_cat": "보드게임카페", "course": "코스 A (푸르지오 라인)", "course_code": "A", "name": "히어로보드게임카페 신도림점", "rating": 3.7, "reviews": 3, "address": "서울 구로구 경인로67길 23 B101호 (신도림2차푸르지오 B1)", "hours": "매일 11:00 - 24:00", "phone": "070-4006-1091", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ5x4wcQCffDURHg1ARU0L0HI", "search_kw": "히어로보드게임카페 신도림점", "memo": "신도림2차푸르지오 B1, 같은 건물 1층 치킨집과 동선 최강", "tags": ["푸르지오", "보드게임", "초반추천"], "naver_url": "https://map.naver.com/p/search/%ED%9E%88%EC%96%B4%EB%A1%9C%EB%B3%B4%EB%93%9C%EA%B2%8C%EC%9E%84%EC%B9%B4%ED%8E%98%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90", "kakao_url": "https://map.kakao.com/link/search/%ED%9E%88%EC%96%B4%EB%A1%9C%EB%B3%B4%EB%93%9C%EA%B2%8C%EC%9E%84%EC%B9%B4%ED%8E%98%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90"}, {"id": 2, "category": "놀거리", "sub_cat": "만화·보드카페", "course": "코스 A (푸르지오 라인)", "course_code": "A", "name": "벌툰 파리지앵 신도림역점", "rating": 3.0, "reviews": 3, "address": "서울 구로구 경인로67길 23 2층 (신도림2차푸르지오 2층)", "hours": "매일 11:00 - 23:00", "phone": "02-2068-3841", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJXS_P_JGffDURLNpVam850O0", "search_kw": "벌툰 파리지앵 신도림역점", "memo": "신도림2차푸르지오 2층, 편하게 쉬며 수다·만화·가벼운 게임", "tags": ["푸르지오", "실내휴식"], "naver_url": "https://map.naver.com/p/search/%EB%B2%8C%ED%88%B0%20%ED%8C%8C%EB%A6%AC%EC%A7%80%EC%95%B5%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%97%AD%EC%A0%90", "kakao_url": "https://map.kakao.com/link/search/%EB%B2%8C%ED%88%B0%20%ED%8C%8C%EB%A6%AC%EC%A7%80%EC%95%B5%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%97%AD%EC%A0%90"}, {"id": 3, "category": "놀거리", "sub_cat": "24시 보드게임", "course": "코스 B (역 남측 라인)", "course_code": "B", "name": "알파고보드카페", "rating": 3.7, "reviews": 31, "address": "서울 구로구 구로동 40-3 2층", "hours": "매일 24시간 영업", "phone": "02-6369-1239", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJUani0KefDURZ0qZGEFWhpU", "search_kw": "신도림 알파고보드카페", "memo": "24시간 영업, 넓은 4인 룸·합리적 요금 (실내 흡연 허용 참고)", "tags": ["24시간", "역남측", "보드게임"], "naver_url": "https://map.naver.com/p/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%20%EC%95%8C%ED%8C%8C%EA%B3%A0%EB%B3%B4%EB%93%9C%EC%B9%B4%ED%8E%98", "kakao_url": "https://map.kakao.com/link/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%20%EC%95%8C%ED%8C%8C%EA%B3%A0%EB%B3%B4%EB%93%9C%EC%B9%B4%ED%8E%98"}, {"id": 4, "category": "1차 치킨", "sub_cat": "치킨·호프", "course": "코스 A (푸르지오 라인)", "course_code": "A", "name": "삼덕통닭 신도림점", "rating": 4.0, "reviews": 18, "address": "서울 구로구 경인로67길 23 신도림2차푸르지오 101동 119호", "hours": "방문 전 확인 권장", "phone": "-", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-bl6DzSffDURE0JpjALVR34", "search_kw": "삼덕통닭 신도림점", "memo": "히어로보드게임카페·벌툰과 같은 건물 1층, 이동 동선 최소화", "tags": ["푸르지오", "같은건물"], "naver_url": "https://map.naver.com/p/search/%EC%82%BC%EB%8D%95%ED%86%B5%EB%8B%AD%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90", "kakao_url": "https://map.kakao.com/link/search/%EC%82%BC%EB%8D%95%ED%86%B5%EB%8B%AD%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90"}, {"id": 5, "category": "1차 치킨", "sub_cat": "프랜차이즈 치킨", "course": "코스 A (푸르지오 라인)", "course_code": "A", "name": "60계치킨 신도림점", "rating": 4.1, "reviews": 60, "address": "서울 구로구 경인로67길 23 1층 109호 (신도림2차푸르지오 1층)", "hours": "매일 14:30 - 01:30", "phone": "02-2633-7732", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKYauqCqffDURw00c95hJNVY", "search_kw": "60계치킨 신도림점", "memo": "신도림2차푸르지오 1층, 익숙한 치맥·새벽 1시 반까지 영업", "tags": ["푸르지오", "같은건물", "심야영업"], "naver_url": "https://map.naver.com/p/search/60%EA%B3%84%EC%B9%98%ED%82%A8%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90", "kakao_url": "https://map.kakao.com/link/search/60%EA%B3%84%EC%B9%98%ED%82%A8%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90"}, {"id": 6, "category": "1차 치킨", "sub_cat": "치킨·펍", "course": "코스 A (푸르지오 라인)", "course_code": "A", "name": "깐부치킨 신도림점", "rating": 3.7, "reviews": 209, "address": "서울 구로구 경인로 661 (신도림1차푸르지오)", "hours": "매일 16:00 - 02:00", "phone": "02-3439-7292", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJEdU0hWWefDURe_t4hRqYAu4", "search_kw": "깐부치킨 신도림점", "memo": "신도림1차푸르지오, 다양한 맥주·활기찬 호프·2차 술집 바로 옆", "tags": ["푸르지오", "새벽2시", "단체추천"], "naver_url": "https://map.naver.com/p/search/%EA%B9%90%EB%B6%80%EC%B9%98%ED%82%A8%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90", "kakao_url": "https://map.kakao.com/link/search/%EA%B9%90%EB%B6%80%EC%B9%98%ED%82%A8%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90"}, {"id": 7, "category": "1차 치킨", "sub_cat": "치킨·호프", "course": "코스 B (역 남측 라인)", "course_code": "B", "name": "치킨하우스", "rating": 4.4, "reviews": 42, "address": "서울 구로구 구로제5동", "hours": "방문 전 확인 권장", "phone": "02-866-9453", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJV1X8yEKefDURfyIEsTW1td8", "search_kw": "구로5동 치킨하우스", "memo": "역 남측 방면, 사전 예약 가능·바 공간 및 다양한 맥주", "tags": ["역남측", "예약가능", "고평점"], "naver_url": "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C5%EB%8F%99%20%EC%B9%98%ED%82%A8%ED%95%98%EC%9A%B0%EC%8A%A4", "kakao_url": "https://map.kakao.com/link/search/%EA%B5%AC%EB%A1%9C5%EB%8F%99%20%EC%B9%98%ED%82%A8%ED%95%98%EC%9A%B0%EC%8A%A4"}, {"id": 8, "category": "1차 치킨", "sub_cat": "치킨·호프", "course": "코스 C (신도림동 골목)", "course_code": "C", "name": "자담치킨 서울신도림점", "rating": 4.0, "reviews": 2, "address": "서울 구로구 신도림동 400-1", "hours": "매일 13:00 - 24:00", "phone": "-", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ5zQHqM2ffDURNOCicAHEz4Q", "search_kw": "자담치킨 서울신도림점", "memo": "신도림동 쪽, 낮부터 홀 식사 가능·편안한 동네 치맥 분위기", "tags": ["신도림동", "낮영업"], "naver_url": "https://map.naver.com/p/search/%EC%9E%90%EB%8B%B4%EC%B9%98%ED%82%A8%20%EC%84%9C%EC%9A%B8%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90", "kakao_url": "https://map.kakao.com/link/search/%EC%9E%90%EB%8B%B4%EC%B9%98%ED%82%A8%20%EC%84%9C%EC%9A%B8%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90"}, {"id": 9, "category": "2차 술집", "sub_cat": "이자카야·술집", "course": "코스 A (푸르지오 라인)", "course_code": "A", "name": "야보쿠시", "rating": 4.0, "reviews": 16, "address": "서울 구로구 경인로 661 푸르지오상가 1층 117호", "hours": "월~목 11:00-01:00 / 금 11:00-02:00 / 토 15:00-02:00 / 일 15:00-01:00", "phone": "-", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJQ7fszcmffDURyDyc4CUvr7o", "search_kw": "신도림 야보쿠시", "memo": "신도림1차푸르지오 1층, 예약 가능·금/토 새벽 2시까지 영업", "tags": ["푸르지오", "예약가능", "새벽2시"], "naver_url": "https://map.naver.com/p/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%20%EC%95%BC%EB%B3%B4%EC%BF%A0%EC%8B%9C", "kakao_url": "https://map.kakao.com/link/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%20%EC%95%BC%EB%B3%B4%EC%BF%A0%EC%8B%9C"}, {"id": 10, "category": "2차 술집", "sub_cat": "맥주 펍", "course": "코스 A (푸르지오 라인)", "course_code": "A", "name": "K펍 신도림1호점", "rating": 4.7, "reviews": 6, "address": "서울 구로구 경인로 661 푸르지오1차 144호", "hours": "평일 14:00-01:00 / 토 13:00-01:00 / 일 13:00-24:00", "phone": "02-3439-7676", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJB6DeCGeefDURCteEp4ffDKk", "search_kw": "K펍 신도림1호점", "memo": "신도림1차푸르지오 1층, 가벼운 맥주 2차·무료 주차장 이용 가능", "tags": ["푸르지오", "고평점", "무료주차"], "naver_url": "https://map.naver.com/p/search/K%ED%8E%8D%20%EC%8B%A0%EB%8F%84%EB%A6%BC1%ED%98%B8%EC%A0%90", "kakao_url": "https://map.kakao.com/link/search/K%ED%8E%8D%20%EC%8B%A0%EB%8F%84%EB%A6%BC1%ED%98%B8%EC%A0%90"}, {"id": 11, "category": "2차 술집", "sub_cat": "요리주점", "course": "코스 B (역 남측 라인)", "course_code": "B", "name": "신도림문균", "rating": 5.0, "reviews": 213, "address": "서울 구로구 새말로18길 64 1층 110호", "hours": "월~토 17:00-01:00 / 일 16:00-24:00", "phone": "050-71472-5154", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJN5TEUKGffDURIlQcC_SXmIs", "search_kw": "신도림문균", "memo": "역 남측 대표 인기 술집, 평점 5.0(213명)·깔끔하고 트렌디한 공간", "tags": ["역남측", "평점5.0", "인기핫플"], "naver_url": "https://map.naver.com/p/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%EB%AC%B8%EA%B7%A0", "kakao_url": "https://map.kakao.com/link/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%EB%AC%B8%EA%B7%A0"}, {"id": 12, "category": "2차 술집", "sub_cat": "한식·포차 주점", "course": "코스 B (역 남측 라인)", "course_code": "B", "name": "동네산장 신도림점", "rating": 5.0, "reviews": 55, "address": "서울 구로구 새말로16길 20 2층", "hours": "방문 전 확인 권장", "phone": "050-71400-0391", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJT5RBBQCffDURplwzT1slJD4", "search_kw": "동네산장 신도림점", "memo": "신도림문균 바로 인근, 평점 5.0(55명)·4인 단체 편안한 술자리", "tags": ["역남측", "평점5.0", "단체추천"], "naver_url": "https://map.naver.com/p/search/%EB%8F%99%EB%84%A4%EC%82%B0%EC%9E%A5%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90", "kakao_url": "https://map.kakao.com/link/search/%EB%8F%99%EB%84%A4%EC%82%B0%EC%9E%A5%20%EC%8B%A0%EB%8F%84%EB%A6%BC%EC%A0%90"}, {"id": 13, "category": "2차 술집", "sub_cat": "이자카야·심야술집", "course": "코스 C (신도림동 골목)", "course_code": "C", "name": "하나마토", "rating": 4.1, "reviews": 37, "address": "서울 구로구 신도림동 293-124", "hours": "매일 17:00 - 02:00", "phone": "050-71380-0808", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnzA_VgCffDURSC55nReS0Xw", "search_kw": "신도림 하나마토", "memo": "신도림동 골목, 아늑하고 차분한 분위기·새벽 2시까지 영업", "tags": ["신도림동", "새벽2시", "대화추천"], "naver_url": "https://map.naver.com/p/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%20%ED%95%98%EB%82%98%EB%A7%88%ED%86%A0", "kakao_url": "https://map.kakao.com/link/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%20%ED%95%98%EB%82%98%EB%A7%88%ED%86%A0"}, {"id": 14, "category": "2차 술집", "sub_cat": "철판요리 주점", "course": "코스 C (신도림동 골목)", "course_code": "C", "name": "철판왕 김사장", "rating": 5.0, "reviews": 88, "address": "서울 구로구 신도림동 293-40", "hours": "매일 17:00 - 02:00 (일요일 새벽 2시 마감)", "phone": "050-71434-8633", "google_url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJfSnqWUmffDURf-hXaTqPO2c", "search_kw": "신도림 철판왕 김사장", "memo": "하나마토 바로 근처, 평점 5.0(88명)·든든한 철판 안주·예약 가능", "tags": ["신도림동", "평점5.0", "새벽2시", "예약가능"], "naver_url": "https://map.naver.com/p/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%20%EC%B2%A0%ED%8C%90%EC%99%95%20%EA%B9%80%EC%82%AC%EC%9E%A5", "kakao_url": "https://map.kakao.com/link/search/%EC%8B%A0%EB%8F%84%EB%A6%BC%20%EC%B2%A0%ED%8C%90%EC%99%95%20%EA%B9%80%EC%82%AC%EC%9E%A5"}];
+
+const CATEGORY_ORDER = ["놀거리", "1차 치킨", "2차 술집"];
+const CATEGORY_SUB = {
+  "놀거리": "처음 만나 분위기 풀기 (보드게임·만화카페)",
+  "1차 치킨": "신도림역 인근 치맥·호프 후보",
+  "2차 술집": "분위기·안주별 2차 술자리 후보"
+};
+const COURSE_ORDER = ["코스 A (푸르지오 라인)", "코스 B (역 남측 라인)", "코스 C (신도림동 골목)"];
+const COURSE_SUB = {
+  "코스 A (푸르지오 라인)": "1번 출구 신도림 1·2차 푸르지오 상가 · 도보 이동 최소화",
+  "코스 B (역 남측 라인)": "새말로·구로5동 먹자 상권 · 24시 보드카페 & 평점 5.0 인기 술집",
+  "코스 C (신도림동 골목)": "신도림동 골목 라인 · 차분한 대화 & 새벽 2시까지 여유로운 2차"
+};
+
+let currentMode = "category";
+let currentFilter = "ALL";
+let pickedIds = new Set();
+
+function setMode(mode) {
+  currentMode = mode;
+  currentFilter = "ALL";
+  document.getElementById("btn-category").classList.toggle("active", mode === "category");
+  document.getElementById("btn-course").classList.toggle("active", mode === "course");
+  renderFilters();
+  renderContent();
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  renderFilters();
+  renderContent();
+}
+
+function renderFilters() {
+  const row = document.getElementById("filter-row");
+  const list = currentMode === "category"
+    ? [{"val":"ALL","label":"전체 (14)"}, ...CATEGORY_ORDER.map(c => ({"val":c,"label":`${c} (${PLACES.filter(p=>p.category===c).length})`}))]
+    : [{"val":"ALL","label":"전체 코스 (14)"}, ...COURSE_ORDER.map(c => ({"val":c,"label":`${c.split(" ")[0]} ${c.split(" ")[1]} (${PLACES.filter(p=>p.course===c).length})`}))];
+
+  row.innerHTML = list.map(item => `
+    <button class="chip ${currentFilter === item.val ? 'active' : ''}" onclick="setFilter('${item.val}')">
+      ${item.label}
+    </button>
+  `).join("");
+}
+
+function catBadgeClass(cat) {
+  if (cat === "놀거리") return "b-play";
+  if (cat === "1차 치킨") return "b-chicken";
+  return "b-bar";
+}
+
+function togglePick(id) {
+  if (pickedIds.has(id)) pickedIds.delete(id);
+  else pickedIds.add(id);
+  renderContent();
+  renderTray();
+}
+
+function renderCard(p) {
+  const picked = pickedIds.has(p.id);
+  const phoneHtml = p.phone !== "-" ? `<a href="tel:${p.phone}">${p.phone}</a>` : "미등록";
+  return `
+    <div class="card ${picked ? 'picked' : ''}">
+      <div>
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge ${catBadgeClass(p.category)}">${p.category} · ${p.sub_cat}</span>
+            <span class="badge b-course">${p.course.split(" ")[0]} ${p.course.split(" ")[1]}</span>
+          </div>
+          <div class="rating">★ ${p.rating.toFixed(1)} (${p.reviews})</div>
+        </div>
+        <h3>${p.name}</h3>
+        <div class="memo">${p.memo}</div>
+        <div class="meta">
+          <div>📍 <span>${p.address}</span></div>
+          <div>🕒 <span>${p.hours}</span></div>
+          <div>📞 <span>${phoneHtml}</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="btn-group">
+          <a class="map-btn btn-naver" href="${p.naver_url}" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="map-btn btn-kakao" href="${p.kakao_url}" target="_blank" rel="noopener">카카오맵</a>
+          <a class="map-btn btn-google" href="${p.google_url}" target="_blank" rel="noopener">구글 지도</a>
+        </div>
+        <button class="pick-btn" onclick="togglePick(${p.id})">
+          ${picked ? '✅ 일정에 담김 (취소)' : '+ 일정에 담기'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderContent() {
+  const container = document.getElementById("content");
+  const groups = currentMode === "category" ? CATEGORY_ORDER : COURSE_ORDER;
+  const subMap = currentMode === "category" ? CATEGORY_SUB : COURSE_SUB;
+  const key = currentMode === "category" ? "category" : "course";
+
+  let html = "";
+  groups.forEach(g => {
+    if (currentFilter !== "ALL" && currentFilter !== g) return;
+    const items = PLACES.filter(p => p[key] === g);
+    html += `
+      <div class="section-title">
+        <h2>${g}</h2>
+        <span>${subMap[g]}</span>
+      </div>
+      <div class="card-grid">
+        ${items.map(renderCard).join("")}
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function renderTray() {
+  const el = document.getElementById("tray-text");
+  if (pickedIds.size === 0) {
+    el.innerHTML = '원하는 장소의 <strong>[+ 일정에 담기]</strong>를 눌러 오늘의 코스를 골라보세요.';
+    return;
+  }
+  const picked = PLACES.filter(p => pickedIds.has(p.id));
+  const summary = picked.map(p => `[${p.category}] ${p.name}`).join(" → ");
+  el.innerHTML = `<strong>선택한 코스 (${picked.length}곳):</strong> ${summary}`;
+}
+
+function copyItinerary() {
+  const picked = PLACES.filter(p => pickedIds.has(p.id));
+  if (picked.length === 0) {
+    alert("먼저 아래 카드에서 [+ 일정에 담기]로 장소를 선택해 주세요!");
+    return;
+  }
+  const lines = ["[신도림역 4인 모임 일정]"];
+  picked.forEach((p, idx) => {
+    lines.push(`${idx + 1}. [${p.category}] ${p.name} (${p.hours})`);
+    lines.push(`   - 주소: ${p.address}`);
+    lines.push(`   - 네이버지도: ${p.naver_url}`);
+  });
+  const text = lines.join("\n");
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copy-btn");
+    btn.textContent = "✅ 복사 완료!";
+    setTimeout(() => btn.textContent = "📋 선택한 코스 복사", 1800);
+  }).catch(() => {
+    prompt("아래 텍스트를 복사해서 단톡방에 공유하세요:", text);
+  });
+}
+
+renderFilters();
+renderContent();
+</script>
+</body>
+</html>
